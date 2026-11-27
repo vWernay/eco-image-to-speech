@@ -1,18 +1,22 @@
 import { useState } from "react"
-import { generateCaption } from "./models/api"
+import { generateCaption, translateCaption } from "./models/api"
 
 import "./App.css"
 
 function App() {
   const [imgSrc, setImgSrc] = useState("")
   const [caption, setCaption] = useState("")
+  const [translatedCaption, setTranslatedCaption] = useState("")
 
   async function addCaption() {
     setCaption("Gerando...")
     const result = await generateCaption(imgSrc)
     const caption = result[0].generated_text
-
     setCaption(caption)
+
+    setTranslatedCaption("Gerando e traduzindo...")
+    const translatedCaption = await translateCaption(caption, "por_Latn")
+    setTranslatedCaption(translatedCaption)
   }
 
   return (
@@ -42,6 +46,7 @@ function App() {
           className="border"
         />
         <span className="text-lg font-medium">{caption}</span>
+        <span className="text-lg font-medium">{translatedCaption}</span>
       </div>
     </>
   )
