@@ -17,6 +17,12 @@
 
     "rewriteRelativeImportExtensions": true,
     "erasableSyntaxOnly": true,
-    "verbatimModuleSyntax": true
-  }
+    "verbatimModuleSyntax": true,
+
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+
+  "include": ["src"],
+  "exclude": ["node_modules", "dist"]
 }

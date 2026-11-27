@@ -4,7 +4,7 @@
   "description": "",
   "private": true,
   "scripts": {
-    "dev:api": "pnpm --filter api dev",
+    "dev:node_server": "pnpm --filter node_server dev",
     "dev:web": "pnpm --filter web dev",
     "build": "pnpm -r build",
     "lint": "biome check .",

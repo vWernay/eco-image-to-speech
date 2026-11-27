@@ -1,4 +1,8 @@
-import type { ZodTypeProvider } from "@fastify/type-provider-zod"
+import {
+  serializerCompiler,
+  validatorCompiler,
+  type ZodTypeProvider,
+} from "@fastify/type-provider-zod"
 import Fastify from "fastify"
 import { env } from "./env.ts"
 
@@ -9,6 +13,8 @@ export function buildApp() {
     logger: env.NODE_ENV !== "test",
     forceCloseConnections: true,
   }).withTypeProvider<ZodTypeProvider>()
+  app.setValidatorCompiler(validatorCompiler)
+  app.setSerializerCompiler(serializerCompiler)
 
   app.get("/api/health", async () => {
     return { status: "ok" }
