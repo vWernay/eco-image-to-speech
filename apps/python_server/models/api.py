@@ -1,7 +1,8 @@
 from .text_to_audio import TextToAudio
 
-# Carregado uma vez na importação, não a cada requisição.
+# Loaded once at import time, not on every request.
 tts = TextToAudio()
 
+
 def convert_text_to_audio(text):
-  return tts.convert(text)
+    return tts.convert(text)

@@ -1,22 +1,16 @@
 from transformers import AutoProcessor, BarkModel
 
-model_name = "suno/bark-small"
+MODEL_NAME = "suno/bark-small"
+VOICE_PRESET = "v2/pt_speaker_8"
 
-def pipeline(model_name):
-  processor = AutoProcessor.from_pretrained(model_name)
-  model = BarkModel.from_pretrained(model_name)
-  sample_rate = model.generation_config.sample_rate
 
-  def pipe(text):
-    model_input = processor(text, voice_preset="v2/pt_speaker_8")
-    audio = model.generate(**model_input)
-    return audio, sample_rate
-
-  return pipe
-  
 class TextToAudio:
-  def __init__(self):
-    self.pipe = pipeline(model_name)
+    def __init__(self):
+        self.processor = AutoProcessor.from_pretrained(MODEL_NAME)
+        self.model = BarkModel.from_pretrained(MODEL_NAME)
+        self.sample_rate = self.model.generation_config.sample_rate
 
-  def convert(self, text):
-    return self.pipe(text)
+    def convert(self, text):
+        inputs = self.processor(text, voice_preset=VOICE_PRESET)
+        audio = self.model.generate(**inputs)
+        return audio, self.sample_rate
