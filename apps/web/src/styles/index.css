@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* ───────────── Tokens ───────────── */
+/* Tokens */
 
 @theme {
   --color-ink: #07050c;
@@ -13,7 +13,7 @@
 
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  /* Mola amortecida (ζ 0.62) amostrada em linear(): ~8% de overshoot. */
+  /* Damped spring (ζ 0.62) sampled into linear(): ~8% overshoot. */
   --ease-spring: linear(
     0,
     0.041,
@@ -62,7 +62,7 @@
   --animate-fade: fade 400ms var(--ease-out-soft) both;
 }
 
-/* ───────────── Busy: a sala "acende" enquanto algo roda ───────────── */
+/* Busy state: brightens the ambient light and shows the composer beam */
 
 @property --busy {
   syntax: "<number>";
@@ -105,7 +105,7 @@
   }
 }
 
-/* ───────────── Ambiente: dois discos de luz e grão ───────────── */
+/* Ambient light and grain */
 
 .ambient {
   position: fixed;
@@ -165,7 +165,7 @@
   }
 }
 
-/* ───────────── Vidro ───────────── */
+/* Glass */
 
 @utility glass {
   background: color-mix(in srgb, var(--color-glass) 48%, transparent);
@@ -174,7 +174,7 @@
   border: 1px solid color-mix(in srgb, var(--color-fg) 12%, transparent);
 }
 
-/* Cartões acendem sob o ponteiro (--mx/--my vêm do pointermove). */
+/* --mx/--my are set on pointermove. */
 .lit {
   position: relative;
   isolation: isolate;
@@ -200,7 +200,7 @@
   opacity: 1;
 }
 
-/* ───────────── Composer ───────────── */
+/* Composer */
 
 .composer {
   view-transition-name: composer;
@@ -218,7 +218,7 @@
   box-shadow: inset 0 0 0 1.5px var(--color-lilac);
 }
 
-/* Beam: anel de 1.5px com gradiente cônico girando, visível só quando busy. */
+/* Beam: rotating conic gradient masked to a 1.5px ring. */
 .composer::before {
   content: "";
   position: absolute;
@@ -247,7 +247,7 @@
   }
 }
 
-/* Seta que vira quadrado de "parar": mesmo polígono de 7 pontos. */
+/* Arrow and stop square share 7 points so clip-path can interpolate. */
 .send-glyph {
   width: 22px;
   height: 22px;
@@ -281,7 +281,7 @@
   animation-timing-function: var(--ease-spring);
 }
 
-/* ───────────── Processando ───────────── */
+/* Progress */
 
 .shimmer {
   color: transparent;
@@ -332,7 +332,7 @@ details > summary::-webkit-details-marker {
   display: none;
 }
 
-/* ───────────── Entradas ───────────── */
+/* Entrances */
 
 @keyframes rise {
   from {
@@ -369,22 +369,20 @@ details > summary::-webkit-details-marker {
   }
 }
 
-/* ───────────── Áudio ───────────── */
-
 .scrubber {
   accent-color: var(--color-lilac);
   height: 4px;
 }
 
-/* ───────────── Movimento reduzido ───────────── */
+/* Reduced motion */
 
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    /* biome-ignore lint/complexity/noImportantStyles: a preferência de movimento reduzido precisa vencer qualquer utilitário de animação */
+    /* biome-ignore lint/complexity/noImportantStyles: reduced motion must override every animation utility */
     animation: none !important;
-    /* biome-ignore lint/complexity/noImportantStyles: idem */
+    /* biome-ignore lint/complexity/noImportantStyles: same as above */
     transition: none !important;
   }
 
@@ -400,7 +398,7 @@ details > summary::-webkit-details-marker {
   ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) {
-    /* biome-ignore lint/complexity/noImportantStyles: idem */
+    /* biome-ignore lint/complexity/noImportantStyles: same as above */
     animation: none !important;
   }
 }

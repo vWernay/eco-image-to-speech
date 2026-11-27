@@ -3,7 +3,7 @@ import { useId } from "react"
 export const APP_NAME = "Eco"
 
 export function BrandMark({ size = 28 }: { size?: number }) {
-  // useId gera caracteres como «» que não são seguros dentro de url(#...).
+  // useId may contain characters like «» that break url(#...).
   const gradientId = `mark-${useId().replace(/[^\w-]/g, "")}`
   return (
     <svg

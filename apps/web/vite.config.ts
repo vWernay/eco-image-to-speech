@@ -12,13 +12,11 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [react(), tailwindcss()],
     worker: { format: "es" },
-    // O transformers.js só é importado pelo worker, que o Vite não varre na
-    // subida. Sem isto, o primeiro uso reotimiza as deps e recarrega a página
-    // no meio da execução.
+    // transformers.js is only imported by the worker, which Vite doesn't scan on
+    // startup; without this, first use re-optimizes deps and reloads the page.
     optimizeDeps: { include: ["@huggingface/transformers"] },
     server: {
-      // Em dev os dois back-ends ficam atrás do mesmo origin do Vite:
-      // nada de URL absoluta no código e nada de CORS para configurar.
+      // Both back-ends share Vite's origin in dev: no absolute URLs, no CORS.
       proxy: {
         "/api": translateTarget,
         "/speech": {

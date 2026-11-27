@@ -1,7 +1,7 @@
 import { env } from "../config/env"
 import { postJson, RequestError } from "../lib/http"
 
-/** Idioma de destino fixo: a voz do serviço Python é um preset em português. */
+/** Fixed because the speech service uses a Portuguese voice preset. */
 export const TARGET_LANGUAGE = { code: "por_Latn", label: "português" } as const
 
 const TRANSLATE_TIMEOUT_MS = 60_000

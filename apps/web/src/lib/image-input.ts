@@ -36,7 +36,6 @@ export function validateImageFile(file: {
   return null
 }
 
-/** Rótulo curto da origem: "https://www.example.com/fotos/gato.jpg" → "example.com · gato.jpg" */
 export function urlLabel(url: URL): string {
   const host = url.hostname.replace(/^www\./, "")
   const last = url.pathname.split("/").filter(Boolean).at(-1) ?? ""
@@ -44,7 +43,7 @@ export function urlLabel(url: URL): string {
   try {
     file = decodeURIComponent(last)
   } catch {
-    // "%E0%A4%A" e afins: mantém o trecho como veio.
+    // Malformed escape: keep the segment as is.
   }
   return file ? `${host} · ${file}` : host
 }

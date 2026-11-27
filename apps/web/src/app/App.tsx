@@ -24,7 +24,7 @@ function OfflineNotice({ health }: { health: Record<ServiceId, Health> }) {
     (id) => health[id] === "offline",
   )
   if (offline.length === 0) return null
-  // A voz depende da tradução: sem tradução, as duas etapas falham.
+  // Speech needs the translation, so both stages fail without it.
   const consequence =
     health.translate === "offline"
       ? "A legenda em inglês funciona; tradução e voz vão falhar."
@@ -52,7 +52,6 @@ export function App() {
 
   const submit = useCallback(
     (input: ImageInput) => {
-      // O primeiro envio leva o composer do centro para o rodapé numa view transition.
       if (fresh) withViewTransition(() => start(input))
       else start(input)
     },

@@ -78,7 +78,7 @@ export function usePipeline({ onSettled }: { onSettled?: () => void } = {}) {
           at: Date.now(),
         })
         const value = await performStage(stage, context, controller.signal)
-        // A etapa pode ter resolvido no mesmo instante em que a pessoa parou.
+        // The stage may resolve at the same moment the user stops.
         if (controller.signal.aborted) return
         if (stage === "caption") context.caption = value
         if (stage === "translate") context.translation = value
@@ -91,7 +91,7 @@ export function usePipeline({ onSettled }: { onSettled?: () => void } = {}) {
         })
       }
     } catch (error) {
-      // Parar já foi registrado por `stop`; não é uma falha.
+      // `stop` already recorded the cancellation.
       if (isAbortError(error)) return
       dispatch({
         type: "stage-failed",

@@ -46,7 +46,7 @@ export function Composer({ busy, onSubmit, onStop, inputRef }: ComposerProps) {
     attachmentRef.current = attachment
   }, [attachment])
 
-  // Prévia ainda não enviada é do composer; ao desmontar, libera a memória.
+  // Revoke a preview that was never submitted.
   useEffect(
     () => () => {
       if (attachmentRef.current)
@@ -77,14 +77,14 @@ export function Composer({ busy, onSubmit, onStop, inputRef }: ComposerProps) {
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault()
-    // Enter durante o processamento não envia nem para: parar é só no botão.
+    // Enter never submits or stops while busy; stopping is button-only.
     if (busy) return
 
     if (attachment) {
       onSubmit({
         kind: "file",
         file: attachment.file,
-        previewUrl: attachment.previewUrl, // a partir daqui, quem revoga é o pipeline
+        previewUrl: attachment.previewUrl, // ownership moves to the pipeline, which revokes it
         label: attachment.file.name,
       })
       setAttachment(null)
@@ -107,7 +107,7 @@ export function Composer({ busy, onSubmit, onStop, inputRef }: ComposerProps) {
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLInputElement>) {
-    // Enter que confirma uma composição de IME (acentos, CJK) não envia.
+    // Enter that confirms an IME composition must not submit.
     if (event.key === "Enter" && event.nativeEvent.isComposing)
       event.preventDefault()
   }
@@ -139,7 +139,7 @@ export function Composer({ busy, onSubmit, onStop, inputRef }: ComposerProps) {
       attach(file)
       return
     }
-    // Imagem arrastada de outra aba chega como link.
+    // Images dragged from another tab arrive as a link.
     const link = event.dataTransfer
       .getData("text/uri-list")
       .split("\n")[0]

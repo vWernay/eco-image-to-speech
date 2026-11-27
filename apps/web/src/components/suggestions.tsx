@@ -3,7 +3,7 @@ import type { PointerEvent } from "react"
 const SAMPLE_BASE =
   "https://huggingface.co/datasets/Xenova/transformers.js-docs/resolve/main"
 
-/** Imagens de exemplo da documentação do transformers.js (servidas com CORS liberado). */
+/** Sample images from the transformers.js docs, served with CORS enabled. */
 export const SAMPLES = [
   { title: "Gatos no sofá", url: `${SAMPLE_BASE}/cats.jpg` },
   { title: "Um tigre", url: `${SAMPLE_BASE}/tiger.jpg` },

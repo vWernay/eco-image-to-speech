@@ -2,7 +2,6 @@ import { useEffect, useRef } from "react"
 import type { ImageInput, Run } from "../features/pipeline/types"
 import { RunItem } from "./run-item"
 
-/** Distância do fim a partir da qual paramos de seguir o conteúdo. */
 const PIN_THRESHOLD_PX = 140
 
 interface RunLogProps {
@@ -17,8 +16,7 @@ export function RunLog({ runs, busy, onResume, onRegenerate }: RunLogProps) {
   const contentRef = useRef<HTMLDivElement>(null)
   const pinned = useRef(true)
 
-  // Fica preso ao fim enquanto o conteúdo cresce (texto, imagem, player),
-  // a menos que a pessoa tenha rolado para cima.
+  // Follow growing content unless the user has scrolled up.
   useEffect(() => {
     const scroller = scrollerRef.current
     const content = contentRef.current
@@ -30,7 +28,6 @@ export function RunLog({ runs, busy, onResume, onRegenerate }: RunLogProps) {
     return () => observer.disconnect()
   }, [])
 
-  // Um envio novo sempre volta para o fim.
   const count = runs.length
   useEffect(() => {
     if (count === 0) return

@@ -26,8 +26,8 @@ function useElapsed(startedAt: number | undefined) {
 
 function runningText(stage: StageId, model: ModelState) {
   if (stage === "caption" && model.status === "loading") {
-    // "Carregando", não "baixando": vindo do cache, o progresso também chega.
-    // Com tudo carregado, ainda falta abrir a sessão ONNX.
+    // "Loading", not "downloading": cached loads report progress too.
+    // At 100% the ONNX session still has to start.
     return model.total > 0 && model.loaded < model.total
       ? `Carregando o modelo de visão · ${formatMegabytes(model.loaded)} de ${formatMegabytes(model.total)}`
       : "Preparando o modelo de visão"
@@ -146,7 +146,6 @@ function summary(run: Run) {
     : `Interrompido ao ${where}`
 }
 
-/** Enquanto roda: as etapas à vista. Depois: dobradas num resumo expansível. */
 export function StageProgress({ run }: { run: Run }) {
   if (run.status === "running") {
     return <StageList run={run} />

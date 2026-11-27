@@ -9,7 +9,7 @@ import {
   type WorkerResponse,
 } from "./protocol"
 
-// O lib "DOM" do tsconfig tipa `self` como Window; aqui só precisamos disto.
+// The DOM lib types `self` as Window.
 interface WorkerScope {
   postMessage(message: WorkerResponse): void
   onmessage: ((event: MessageEvent<WorkerRequest>) => void) | null
@@ -34,8 +34,7 @@ function loadCaptioner() {
       scope.postMessage({ type: "progress", loaded, total })
     }
 
-    // Guarda a promise, não o resultado: duas chamadas simultâneas
-    // compartilham o mesmo carregamento em vez de baixar o modelo duas vezes.
+    // Cache the promise so concurrent calls share a single download.
     captioner = pipeline("image-to-text", CAPTION_MODEL, {
       dtype: "q8",
       progress_callback: onProgress,
@@ -43,7 +42,7 @@ function loadCaptioner() {
     captioner.then(
       () => scope.postMessage({ type: "ready" }),
       () => {
-        captioner = null // permite tentar de novo depois de uma falha de rede
+        captioner = null // allow a retry after a network failure
       },
     )
   }
@@ -72,7 +71,7 @@ function describeInferenceError(error: unknown): string {
   return "O modelo de visão falhou ao descrever a imagem."
 }
 
-// Uma inferência por vez: a sessão ONNX não deve rodar em paralelo.
+// One inference at a time: the ONNX session must not run concurrently.
 let queue: Promise<void> = Promise.resolve()
 
 scope.onmessage = ({ data }) => {

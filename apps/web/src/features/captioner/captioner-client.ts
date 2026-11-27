@@ -57,7 +57,7 @@ function getWorker(): Worker {
     })
     worker.addEventListener("message", handleMessage)
     worker.addEventListener("error", () => {
-      // O worker morreu: falha tudo que estava esperando e recria na próxima chamada.
+      // Worker crashed: fail pending calls; the next call recreates it.
       for (const { reject } of pending.values()) {
         reject(new Error("O modelo de visão parou de responder."))
       }
@@ -70,10 +70,7 @@ function getWorker(): Worker {
   return worker
 }
 
-/**
- * Gera a legenda em inglês, no navegador. Cancelar descarta o resultado,
- * mas não interrompe uma inferência que já começou dentro do worker.
- */
+/** Aborting discards the result; it cannot interrupt an inference already running in the worker. */
 export function captionImage(
   source: CaptionSource,
   { signal }: { signal?: AbortSignal } = {},

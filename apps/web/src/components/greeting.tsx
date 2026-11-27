@@ -9,7 +9,6 @@ export function Greeting() {
       <h1 className="max-w-[16ch] text-[clamp(34px,4.6vw,64px)] leading-[1.04] font-[640] tracking-[-0.05em]">
         {HEADLINE_WORDS.map((word, index) => (
           <Fragment key={word}>
-            {/* Cada palavra sobe de dentro de uma caixa que a recorta. */}
             <span className="inline-block overflow-hidden pb-[0.08em] align-bottom">
               <span
                 className="inline-block animate-rise"

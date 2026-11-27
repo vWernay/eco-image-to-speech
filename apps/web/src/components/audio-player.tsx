@@ -4,7 +4,6 @@ import { AlertIcon, PauseIcon, PlayIcon } from "./icons"
 
 interface AudioPlayerProps {
   src: string
-  /** Tenta tocar ao montar. Se o navegador bloquear, fica pausado. */
   autoPlay?: boolean
 }
 
@@ -18,7 +17,7 @@ export function AudioPlayer({ src, autoPlay = false }: AudioPlayerProps) {
   useEffect(() => {
     if (!autoPlay) return
     audioRef.current?.play().catch(() => {
-      // Autoplay bloqueado pelo navegador: o botão de play continua ali.
+      // Autoplay blocked: the play button is still there.
     })
   }, [autoPlay])
 
@@ -34,7 +33,6 @@ export function AudioPlayer({ src, autoPlay = false }: AudioPlayerProps) {
 
   function handlePlay() {
     setPlaying(true)
-    // Um áudio por vez na página.
     for (const other of document.querySelectorAll("audio")) {
       if (other !== audioRef.current) other.pause()
     }
@@ -81,7 +79,7 @@ export function AudioPlayer({ src, autoPlay = false }: AudioPlayerProps) {
       <span className="shrink-0 text-xs tabular-nums text-fg/64">
         {formatClock(current)} / {formatClock(duration)}
       </span>
-      {/** biome-ignore lint/a11y/useMediaCaption: a transcrição completa deste áudio é a legenda traduzida, exibida logo acima do player. */}
+      {/** biome-ignore lint/a11y/useMediaCaption: the translated caption shown above the player is the full transcript. */}
       <audio
         ref={audioRef}
         src={src}

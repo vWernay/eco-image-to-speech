@@ -40,7 +40,6 @@ export function createRun(id: string, input: ImageInput): Run {
   }
 }
 
-/** Primeira etapa que ainda não terminou com sucesso. */
 export function firstUnfinishedStage(run: Run): StageId | null {
   return STAGES.find((stage) => run.stages[stage].status !== "done") ?? null
 }

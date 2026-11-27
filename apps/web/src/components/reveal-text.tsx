@@ -1,10 +1,6 @@
 import { useMemo } from "react"
 
-/**
- * Texto que se escreve palavra por palavra. Todas as palavras entram no DOM
- * de uma vez (sem medir nem reservar espaço); só o atraso da animação muda.
- * Com movimento reduzido, a animação some e o texto aparece inteiro.
- */
+/** Word-by-word reveal through staggered animation delays; reduced motion shows the text whole. */
 export function RevealText({ text, lang }: { text: string; lang?: string }) {
   const words = useMemo(() => {
     let delay = 0
@@ -12,7 +8,7 @@ export function RevealText({ text, lang }: { text: string; lang?: string }) {
       .split(/\s+/)
       .filter(Boolean)
       .map((word, index) => {
-        // A lista nunca reordena e palavras se repetem ("a cat and a dog"): a posição é a identidade.
+        // Words repeat and never reorder, so position is the identity.
         const item = { key: `w${index}`, word, delay }
         delay += Math.min(46, 16 + word.length * 4)
         return item

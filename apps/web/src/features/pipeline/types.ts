@@ -26,9 +26,8 @@ export interface Run {
   input: ImageInput
   status: RunStatus
   stages: Record<StageId, StageState>
-  /** Legenda em inglês, gerada no navegador. */
+  /** English, generated in the browser. */
   caption?: string
-  /** Legenda traduzida. */
   translation?: string
   audioUrl?: string
 }

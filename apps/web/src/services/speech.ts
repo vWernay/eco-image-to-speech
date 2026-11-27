@@ -1,10 +1,10 @@
 import { env } from "../config/env"
 import { postJson, RequestError } from "../lib/http"
 
-/** Bark roda em CPU; frases curtas levam de segundos a pouco mais de um minuto. */
+/** Bark runs on CPU: short sentences take from seconds to about a minute. */
 const SPEECH_TIMEOUT_MS = 180_000
 
-/** Só aceita o caminho relativo que o serviço gera: `api/audio/<id>.wav`. */
+/** Only the relative path the service generates; rejects absolute URLs and `..`. */
 const AUDIO_PATH = /^api\/audio\/[\w-]+\.wav$/
 
 export function parseSpeech(

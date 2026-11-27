@@ -32,7 +32,6 @@ const SERVICE: Partial<
   },
 }
 
-/** Mensagem para quem está usando: o que deu errado e o que fazer. */
 export function stageErrorMessage(stage: StageId, error: unknown): string {
   const service = SERVICE[stage]
   if (!service || !(error instanceof RequestError)) {

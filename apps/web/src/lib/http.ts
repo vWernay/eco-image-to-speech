@@ -29,10 +29,7 @@ interface RequestOptions {
   timeoutMs: number
 }
 
-/**
- * `fetch` com timeout, cancelamento e erros que dizem o que aconteceu.
- * O cancelamento feito por quem chamou sempre propaga como `AbortError`.
- */
+/** `fetch` with a timeout and typed errors. Caller cancellation always surfaces as `AbortError`. */
 export async function requestJson(
   url: string,
   init: RequestInit,

@@ -1,9 +1,9 @@
 /// <reference types="vite/client" />
 
 interface ImportMetaEnv {
-  /** Raiz do serviço de tradução (Node). Vazio = mesmo origin, via proxy do Vite. */
+  /** Translation service root (Node). Empty = same origin, through the Vite proxy. */
   readonly VITE_TRANSLATE_BASE_URL?: string
-  /** Raiz do serviço de voz (Python). Padrão: `/speech`, via proxy do Vite. */
+  /** Speech service root (Python). Defaults to `/speech`, through the Vite proxy. */
   readonly VITE_SPEECH_BASE_URL?: string
 }
 

@@ -1,6 +1,5 @@
 export const CAPTION_MODEL = "Xenova/vit-gpt2-image-captioning"
 
-/** Arquivos vão como Blob (clonado para o worker); links vão como string. */
 export type CaptionSource =
   | { kind: "url"; url: string }
   | { kind: "file"; file: Blob }
