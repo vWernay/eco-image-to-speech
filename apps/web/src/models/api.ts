@@ -17,4 +17,16 @@ async function translateCaption(englishText: string, targetLanguage: string) {
   return data[0].translation_text
 }
 
-export { generateCaption, translateCaption }
+async function convertToAudio(translatedText: string) {
+  const response = await fetch("http://localhost:5001/api/text-to-audio", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ text: translatedText }),
+  })
+  const data = await response.json()
+  return data.audio_path
+}
+
+export { convertToAudio, generateCaption, translateCaption }

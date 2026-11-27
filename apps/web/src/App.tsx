@@ -1,5 +1,5 @@
-import { useState } from "react"
-import { generateCaption, translateCaption } from "./models/api"
+import { useEffect, useRef, useState } from "react"
+import { convertToAudio, generateCaption, translateCaption } from "./models/api"
 
 import "./App.css"
 
@@ -7,6 +7,8 @@ function App() {
   const [imgSrc, setImgSrc] = useState("")
   const [caption, setCaption] = useState("")
   const [translatedCaption, setTranslatedCaption] = useState("")
+  const [audioSrc, setAudioSrc] = useState<string | null>(null)
+  const audioRef = useRef<HTMLAudioElement>(null)
 
   async function addCaption() {
     setCaption("Gerando...")
@@ -17,7 +19,19 @@ function App() {
     setTranslatedCaption("Gerando e traduzindo...")
     const translatedCaption = await translateCaption(caption, "por_Latn")
     setTranslatedCaption(translatedCaption)
+
+    const audioEndpoint = await convertToAudio(translatedCaption)
+    const audioUrl = `http://localhost:5001/${audioEndpoint}`
+    setAudioSrc(audioUrl)
   }
+
+  useEffect(() => {
+    if (audioRef.current && audioSrc) {
+      audioRef.current.pause()
+      audioRef.current.load()
+      audioRef.current.play()
+    }
+  }, [audioSrc])
 
   return (
     <>
@@ -47,6 +61,10 @@ function App() {
         />
         <span className="text-lg font-medium">{caption}</span>
         <span className="text-lg font-medium">{translatedCaption}</span>
+        {/** biome-ignore lint/a11y/useMediaCaption: Audio element does not have a caption rn */}
+        <audio controls ref={audioRef}>
+          <source src={audioSrc} type="audio/wav"></source>
+        </audio>
       </div>
     </>
   )

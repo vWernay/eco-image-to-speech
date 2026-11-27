@@ -26,5 +26,6 @@
   "editor.codeActionsOnSave": {
     "source.fixAll.biome": "explicit",
     "source.organizeImports.biome": "explicit"
-  }
+  },
+  "python.defaultInterpreterPath": "${workspaceFolder}/apps/python_server/.venv/Scripts/python.exe"
 }
