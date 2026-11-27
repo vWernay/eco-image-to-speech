@@ -1,0 +1,406 @@
+@import "tailwindcss";
+
+/* ───────────── Tokens ───────────── */
+
+@theme {
+  --color-ink: #07050c;
+  --color-fg: #f2f2f5;
+  --color-lilac: #c9b8ff;
+  --color-rose: #ff6fa0;
+  --color-violet: #7b5cff;
+  --color-glass: #2a2338;
+  --color-danger: #ff8a8a;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Mola amortecida (ζ 0.62) amostrada em linear(): ~8% de overshoot. */
+  --ease-spring: linear(
+    0,
+    0.041,
+    0.143,
+    0.279,
+    0.428,
+    0.574,
+    0.706,
+    0.82,
+    0.911,
+    0.981,
+    1.03,
+    1.061,
+    1.078,
+    1.083,
+    1.081,
+    1.073,
+    1.061,
+    1.049,
+    1.037,
+    1.026,
+    1.016,
+    1.008,
+    1.002,
+    0.998,
+    0.995,
+    0.994,
+    0.993,
+    0.993,
+    0.994,
+    0.995,
+    0.996,
+    0.997,
+    0.998,
+    0.999,
+    0.999,
+    1,
+    1
+  );
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-rise: rise 820ms var(--ease-spring) both;
+  --animate-sharpen: sharpen 900ms var(--ease-spring) both;
+  --animate-land: land 640ms var(--ease-spring) both;
+  --animate-word: word 420ms var(--ease-out-soft) both;
+  --animate-fade: fade 400ms var(--ease-out-soft) both;
+}
+
+/* ───────────── Busy: a sala "acende" enquanto algo roda ───────────── */
+
+@property --busy {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --beam-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+:root {
+  color-scheme: dark;
+  --busy: 0;
+  transition: --busy 900ms var(--ease-out-soft);
+}
+
+:root:has(.app.busy) {
+  --busy: 1;
+}
+
+@layer base {
+  html,
+  body {
+    background: var(--color-ink);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-lilac) 35%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-lilac);
+    outline-offset: 2px;
+  }
+}
+
+/* ───────────── Ambiente: dois discos de luz e grão ───────────── */
+
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ambient::before,
+.ambient::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  will-change: transform;
+}
+
+.ambient::before {
+  width: min(70vw, 900px);
+  aspect-ratio: 1;
+  top: -38%;
+  left: 18%;
+  background: var(--color-violet);
+  opacity: calc(0.34 * (0.55 + 0.75 * var(--busy)));
+  animation: drift-a 38s ease-in-out infinite alternate;
+}
+
+.ambient::after {
+  width: min(56vw, 720px);
+  aspect-ratio: 1;
+  bottom: -30%;
+  right: -12%;
+  background: #ff5c93;
+  opacity: calc(0.26 * (0.55 + 0.75 * var(--busy)));
+  animation: drift-b 46s ease-in-out infinite alternate;
+}
+
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.09;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes drift-a {
+  to {
+    transform: translate(-14vw, 10vh) scale(1.12);
+  }
+}
+
+@keyframes drift-b {
+  to {
+    transform: translate(-10vw, -12vh) scale(0.92);
+  }
+}
+
+/* ───────────── Vidro ───────────── */
+
+@utility glass {
+  background: color-mix(in srgb, var(--color-glass) 48%, transparent);
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+  border: 1px solid color-mix(in srgb, var(--color-fg) 12%, transparent);
+}
+
+/* Cartões acendem sob o ponteiro (--mx/--my vêm do pointermove). */
+.lit {
+  position: relative;
+  isolation: isolate;
+}
+
+.lit::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 240ms ease;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--color-lilac) 16%, transparent),
+    transparent 70%
+  );
+}
+
+.lit:hover::after,
+.lit:focus-visible::after {
+  opacity: 1;
+}
+
+/* ───────────── Composer ───────────── */
+
+.composer {
+  view-transition-name: composer;
+  position: relative;
+  border-radius: 28px;
+  transition: box-shadow 200ms ease;
+}
+
+.composer:focus-within {
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--color-lilac) 55%, transparent);
+}
+
+.composer[data-dragging="true"] {
+  box-shadow: inset 0 0 0 1.5px var(--color-lilac);
+}
+
+/* Beam: anel de 1.5px com gradiente cônico girando, visível só quando busy. */
+.composer::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1.5px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 0 58%,
+    var(--color-lilac) 76%,
+    var(--color-rose) 88%,
+    transparent 100%
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: var(--busy);
+  animation: beam 2.2s linear infinite;
+}
+
+@keyframes beam {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+/* Seta que vira quadrado de "parar": mesmo polígono de 7 pontos. */
+.send-glyph {
+  width: 22px;
+  height: 22px;
+  background: currentColor;
+  clip-path: polygon(
+    50% 16%,
+    84% 50%,
+    61% 50%,
+    61% 84%,
+    39% 84%,
+    39% 50%,
+    16% 50%
+  );
+  transition: clip-path 320ms var(--ease-spring);
+}
+
+.send-glyph[data-stop="true"] {
+  clip-path: polygon(
+    50% 30%,
+    70% 30%,
+    70% 50%,
+    70% 70%,
+    30% 70%,
+    30% 50%,
+    30% 30%
+  );
+}
+
+::view-transition-group(composer) {
+  animation-duration: 560ms;
+  animation-timing-function: var(--ease-spring);
+}
+
+/* ───────────── Processando ───────────── */
+
+.shimmer {
+  color: transparent;
+  background:
+    linear-gradient(
+      100deg,
+      color-mix(in srgb, var(--color-fg) 42%, transparent) 20%,
+      var(--color-fg) 50%,
+      color-mix(in srgb, var(--color-fg) 42%, transparent) 80%
+    )
+    0 0 / 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shimmer 1.8s linear infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 110% 0;
+  }
+  to {
+    background-position: -110% 0;
+  }
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-lilac);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-lilac) 60%, transparent);
+  animation: pulse 1.4s ease-out infinite;
+}
+
+@keyframes pulse {
+  70% {
+    box-shadow: 0 0 0 8px transparent;
+  }
+  to {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* ───────────── Entradas ───────────── */
+
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+@keyframes sharpen {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(10px);
+  }
+}
+
+@keyframes land {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+}
+
+@keyframes word {
+  from {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateY(0.25em);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ───────────── Áudio ───────────── */
+
+.scrubber {
+  accent-color: var(--color-lilac);
+  height: 4px;
+}
+
+/* ───────────── Movimento reduzido ───────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: a preferência de movimento reduzido precisa vencer qualquer utilitário de animação */
+    animation: none !important;
+    /* biome-ignore lint/complexity/noImportantStyles: idem */
+    transition: none !important;
+  }
+
+  .composer::before {
+    display: none;
+  }
+
+  .shimmer {
+    color: color-mix(in srgb, var(--color-fg) 72%, transparent);
+    background: none;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    /* biome-ignore lint/complexity/noImportantStyles: idem */
+    animation: none !important;
+  }
+}

@@ -1,10 +1,12 @@
 import { StrictMode } from "react"
 import { createRoot } from "react-dom/client"
-import "./index.css"
-import App from "./App.tsx"
+import { App } from "./app/App"
+import "./styles/index.css"
 
-// biome-ignore lint/style/noNonNullAssertion: Non-null assertion is safe here because the root element always exists in the HTML.
-createRoot(document.getElementById("root")!).render(
+const root = document.getElementById("root")
+if (!root) throw new Error("Elemento #root não encontrado em index.html")
+
+createRoot(root).render(
   <StrictMode>
     <App />
   </StrictMode>,
