@@ -5,8 +5,7 @@ model_name = "suno/bark-small"
 def pipeline(model_name):
   processor = AutoProcessor.from_pretrained(model_name)
   model = BarkModel.from_pretrained(model_name)
-  model = model.to_bettertransformer()
-  sample_rate = model.generation_config.sample_rat
+  sample_rate = model.generation_config.sample_rate
 
   def pipe(text):
     model_input = processor(text, voice_preset="v2/pt_speaker_8")
