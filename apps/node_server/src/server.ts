@@ -1,8 +1,10 @@
 import { buildApp } from "./app.ts"
 import { env } from "./env.ts"
+import { Translator } from "./models/translator.ts"
+
+Translator.getTranslator()
 
 const app = buildApp()
-
 app
   .listen({ port: env.PORT, host: "0.0.0.0" })
   .then(() => {

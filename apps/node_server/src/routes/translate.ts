@@ -1,5 +1,6 @@
 import type { FastifyPluginCallbackZod } from "@fastify/type-provider-zod"
 import { z } from "zod"
+import { translate } from "../models/api.ts"
 
 export const translateRoute: FastifyPluginCallbackZod = (app) => {
   app.post(
@@ -13,12 +14,18 @@ export const translateRoute: FastifyPluginCallbackZod = (app) => {
           text: z.string(),
           targetLanguage: z.string(),
         }),
+        response: {
+          200: z.array(
+            z.object({
+              translation_text: z.string(),
+            }),
+          ),
+        },
       },
     },
     async (request, _reply) => {
       const { text, targetLanguage } = request.body
-      // Implement translation logic here
-      return { translatedText: `Translated ${text} to ${targetLanguage}` }
+      return translate(text, targetLanguage)
     },
   )
 }
