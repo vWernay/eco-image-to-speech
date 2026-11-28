@@ -4,6 +4,17 @@ A course project about running public AI models from [Hugging Face](https://hugg
 
 > **This is a study project, not production software.** It exists to show that these models can run in each environment. It skips much of what a real product would need (see [What this is not](#what-this-is-not)).
 
+## Preview
+
+![Eco after processing an image of two cats: English caption, Portuguese translation, audio player and actions](.github/assets/preview-result.webp)
+
+<p align="center">
+  <img src=".github/assets/preview-home.webp" alt="Home screen with the image link field and three sample images" width="72%">
+  <img src=".github/assets/preview-mobile.webp" alt="The same result on a 390 px wide phone screen" width="21%">
+</p>
+
+Real screenshots with all three services running; the captions are what the model actually produced.
+
 ## The three cases
 
 | Case                         | Where it runs                       | Model                                                                                         | Library                | Task                             |
