@@ -13,7 +13,7 @@ COPY apps/node_server/package.json apps/node_server/
 
 FROM manifests AS build
 RUN pnpm install --frozen-lockfile --filter node_server
-COPY apps/node_server/tsconfig.json apps/node_server/
+COPY apps/node_server/tsconfig.json apps/node_server/tsconfig.build.json apps/node_server/
 COPY apps/node_server/src apps/node_server/src
 RUN pnpm --filter node_server build
 
