@@ -7,12 +7,13 @@ export const translateRoute: FastifyPluginCallbackZod = (app) => {
     "/translate",
     {
       schema: {
-        summary: "Translate text to a target language",
+        summary: "Translate English text to a target language",
         operationId: "translateText",
         tags: ["Translation"],
         body: z.object({
-          text: z.string(),
-          targetLanguage: z.string(),
+          text: z.string().trim().min(1).max(1000),
+          // NLLB language code, e.g. "por_Latn" or "zho_Hans".
+          targetLanguage: z.string().regex(/^[a-z]{3}_[A-Z][a-z]{3}$/),
         }),
         response: {
           200: z.array(
@@ -23,7 +24,7 @@ export const translateRoute: FastifyPluginCallbackZod = (app) => {
         },
       },
     },
-    async (request, _reply) => {
+    async (request) => {
       const { text, targetLanguage } = request.body
       return translate(text, targetLanguage)
     },

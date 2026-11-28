@@ -3,9 +3,8 @@ import {
   validatorCompiler,
   type ZodTypeProvider,
 } from "@fastify/type-provider-zod"
-import Fastify from "fastify"
+import Fastify, { type FastifyError } from "fastify"
 import { env } from "./env.ts"
-
 import { translateRoute } from "./routes/translate.ts"
 
 export function buildApp() {
@@ -15,6 +14,15 @@ export function buildApp() {
   }).withTypeProvider<ZodTypeProvider>()
   app.setValidatorCompiler(validatorCompiler)
   app.setSerializerCompiler(serializerCompiler)
+
+  // Client errors keep their message; server errors are logged, not exposed.
+  app.setErrorHandler<FastifyError>((error, request, reply) => {
+    if (error.statusCode && error.statusCode < 500) {
+      return reply.status(error.statusCode).send({ error: error.message })
+    }
+    request.log.error(error)
+    return reply.status(500).send({ error: "Internal server error." })
+  })
 
   app.get("/api/health", async () => {
     return { status: "ok" }
