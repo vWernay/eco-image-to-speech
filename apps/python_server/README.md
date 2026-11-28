@@ -13,10 +13,12 @@ pnpm dev:python_server
 Or from this folder:
 
 ```bash
-uv run flask --app main run --port 5001
+uv run flask --app main run --debug --no-reload --port 5001
 ```
 
 The first start downloads the model and voice presets to the Hugging Face cache (a few GB). The server only starts listening after the model has loaded.
+
+`--no-reload` is intentional: Flask's reloader runs the app in a second process, which loads Bark twice. That doubles memory use and crashed the server on Windows with exit code `-1073741819` (access violation). Restart the server by hand after editing the code.
 
 ## Endpoints
 

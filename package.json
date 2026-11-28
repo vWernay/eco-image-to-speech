@@ -6,7 +6,7 @@
   "scripts": {
     "dev:node_server": "pnpm --filter node_server dev",
     "dev:web": "pnpm --filter web dev",
-    "dev:python_server": "uv run --directory apps/python_server flask --app main run --debug --port 5001",
+    "dev:python_server": "uv run --directory apps/python_server flask --app main run --debug --no-reload --port 5001",
     "build": "pnpm -r build",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
